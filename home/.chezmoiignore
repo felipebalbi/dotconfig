@@ -12,3 +12,12 @@
 # AppData targets are Windows-only.
 AppData
 {{ end -}}
+
+{{ if eq .chezmoi.os "darwin" -}}
+# On macOS nushell reads ~/Library/Application Support/nushell (XDG is ignored),
+# so the .config/nushell copy would be dead weight — deploy only the Library tree.
+.config/nushell
+{{ else -}}
+# The macOS "Application Support" tree is darwin-only.
+Library
+{{ end -}}
