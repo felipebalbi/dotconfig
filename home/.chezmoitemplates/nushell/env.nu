@@ -14,6 +14,11 @@ $env.PATH = ($env.PATH | prepend ["/opt/homebrew/bin" "/opt/homebrew/sbin" "/usr
 # list entries, so a literal "~/.ghcup/bin" would never resolve.
 $env.PATH = ($env.PATH | prepend ("~/.ghcup/bin" | path expand --no-symlink) | uniq)
 
+# rustup/cargo-installed toolchains and binaries live under ~/.cargo/bin. Nushell
+# never sources ~/.cargo/env (a POSIX sh script), so cargo/rustc/rustup must be
+# added here. Tilde is expanded explicitly for the same reason as ghcup above.
+$env.PATH = ($env.PATH | prepend ("~/.cargo/bin" | path expand --no-symlink) | uniq)
+
 # Pre-generate prompt/integration scripts into nushell's autoload dir.
 # Files in this dir are sourced automatically on the next shell launch.
 let autoload_dir = ($nu.data-dir | path join "vendor" "autoload")
