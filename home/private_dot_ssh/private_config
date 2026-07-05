@@ -1,0 +1,71 @@
+host	github.com
+	identityfile ~/.ssh/id_ecdsa
+	user git
+
+host	git.sr.ht
+	identityfile ~/.ssh/id_ecdsa
+	user git
+
+host	felipebalbi.com
+	user balbi
+	port 34731
+	identityfile cardno:FFFE67143657
+
+host	irssi
+	hostname felipebalbi.com
+	user balbi
+	port 34732
+	identityfile cardno:FFFE67143657
+
+host	ssh.dev.azure.com
+	user git
+	identityfile ~/.ssh/ado
+	identitiesonly yes
+	hostkeyalgorithms +ssh-rsa
+	pubkeyacceptedalgorithms +ssh-rsa
+	kexalgorithms +diffie-hellman-group1-sha1,diffie-hellman-group14-sha1,diffie-hellman-group-exchange-sha256
+
+host	vs-ssh.visualstudio.com
+	user windowspartners
+	identityfile ~/.ssh/ado
+	identitiesonly yes
+	hostkeyalgorithms +ssh-rsa
+	pubkeyacceptedalgorithms +ssh-rsa
+	# kexalgorithms +diffie-hellman-group1-sha1,diffie-hellman-group14-sha1,diffie-hellman-group-exchange-sha256
+
+host	localhost
+	user balbi
+	port 34731
+
+host	ra.kernel.org
+	user gitolite
+	identityfile ~/.ssh/balbi
+
+host	openocd
+	hostname openocd.zylin.com
+	user felipebalbi
+	port 29418
+	identityfile cardno:FFFE67143657
+
+host	gitolite.kernel.org
+	user gitolite
+	identityfile ~/.ssh/balbi
+
+host	aur.archlinux.org
+	hostname aur.archlinux.org
+	user aur
+	identityfile ~/.ssh/aur
+
+host	beagleplay
+	hostname 10.0.0.135
+	user debian
+
+host	k1max
+	hostname 10.42.30.83
+	user root
+	setenv TERM=xterm
+
+host	ender5pro
+	hostname 10.0.0.41
+	user balbi
+	setenv TERM=xterm
