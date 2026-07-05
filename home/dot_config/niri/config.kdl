@@ -347,14 +347,14 @@ binds {
     Mod+Shift+Slash { show-hotkey-overlay; }
 
     // Suggested binds for running programs: terminal, app launcher, screen locker.
-    Mod+Return hotkey-overlay-title="Open a Terminal: alacritty" { spawn "alacritty"; }
+    Mod+Return hotkey-overlay-title="Open a Terminal: rio" { spawn "rio"; }
     Mod+D repeat=false hotkey-overlay-title="Run an Application: fuzzel" { spawn "vicinae" "toggle"; }
     Mod+L hotkey-overlay-title="Lock the Screen: swaylock" { spawn "hyprlock"; }
     Mod+E hotkey-overlay-title="Run emacsclient" { spawn "emacsclient" "-c"; }
 
     // You can also use a shell. Do this if you need pipes, multiple commands, etc.
     // Note: the entire command goes as a single argument in the end.
-    // Mod+T { spawn "bash" "-c" "notify-send hello && exec alacritty"; }
+    // Mod+T { spawn "bash" "-c" "notify-send hello && exec rio"; }
 
     // Example volume keys mappings for PipeWire & WirePlumber.
     // The allow-when-locked=true property makes them work even when the session is locked.
