@@ -2,6 +2,9 @@
 .config/niri
 .config/systemd
 .ssh
+# bash is the Linux login shell; macOS/Windows use nushell (see run_once).
+.bashrc
+.profile
 {{ end -}}
 
 {{ if eq .chezmoi.os "windows" -}}

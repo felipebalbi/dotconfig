@@ -9,6 +9,13 @@ $env.TERMINAL = "rio"
 $env.PATH = ($env.PATH | prepend ["/opt/homebrew/bin" "/opt/homebrew/sbin" "/usr/local/bin"] | uniq)
 
 {{ end -}}
+{{ if eq .chezmoi.os "linux" -}}
+# Intel/Altera Quartus Prime (altera_lite) CLI tools. Linux-only — altera_lite is
+# not installed on macOS/Windows. bash also sets this (see dot_bashrc); this entry
+# covers nu sessions not descended from a bash login shell.
+$env.PATH = ($env.PATH | prepend "/home/balbi/altera_lite/25.1std/quartus/bin" | uniq)
+
+{{ end -}}
 # ghcup-installed GHC / cabal / HLS live under ~/.ghcup/bin (macOS and Linux).
 # The tilde must be expanded explicitly — nushell does not expand ~ inside PATH
 # list entries, so a literal "~/.ghcup/bin" would never resolve.
