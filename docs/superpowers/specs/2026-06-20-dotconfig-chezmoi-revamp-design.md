@@ -220,7 +220,60 @@ that ignores each config on the OSes where it does not apply.
   Font Mono** — the text font stays Aporetic Serif Mono. The symbols-only font is
   installed on every OS: `font-symbols-only-nerd-font` (brew cask),
   `ttf-nerd-fonts-symbols-mono` (Arch `extra`), and the nerd-fonts v3.4.0
-  `NerdFontsSymbolsOnly.zip` downloaded + registered by the Windows script.
+   `NerdFontsSymbolsOnly.zip` downloaded + registered by the Windows script.
+
+## Revision 4 (per-machine correctness: bash, per-OS git email, Quartus PATH, ssh merge)
+
+Added while making the design safe to `chezmoi apply` on the primary Arch box
+(`saruman`) with **no regressions on actively-used configuration**. At that point
+the machine had chezmoi not yet installed, dangling pre-migration symlinks
+(`~/.gitconfig`, `~/.config/niri`), an actively-used `~/.ssh/config`, and bash —
+not nushell — as the running login shell.
+
+### Login shell is now per-OS
+
+nushell is set as the login shell on **macOS only** (the `chsh` block in
+`run_once_after_set-defaults.sh.tmpl` is gated `{{ if eq .chezmoi.os "darwin" }}`).
+**Arch Linux keeps bash** as the login shell for now; the transition to nushell is
+deferred. rio still launches `nu --login`, so nushell is used inside the terminal
+regardless. Windows is unchanged (no `chsh`).
+
+### bash is now managed (Arch only)
+
+| Source | Target | Notes |
+|---|---|---|
+| `home/dot_bashrc`  | `~/.bashrc`  | adopted verbatim from the live machine + a Quartus `PATH` block |
+| `home/dot_profile` | `~/.profile` | adopted verbatim (login `PATH`, `TZ`, gpg-agent `SSH_AUTH_SOCK`, `exec uwsm start default`) |
+
+Both are ignored on macOS/Windows via `.chezmoiignore` (same mechanism as
+niri/systemd/ssh). Adopting the live files verbatim makes `chezmoi apply` a no-op
+for `~/.profile` and a single additive block for `~/.bashrc`.
+
+### Quartus / altera_lite on `PATH` (Linux only)
+
+`/home/balbi/altera_lite/25.1std/quartus/bin` is added to `PATH`:
+
+- **bash** (`dot_bashrc`): guarded with a directory-exists check and a
+  "not already on PATH" check, so repeated shells do not stack duplicates and the
+  block is a no-op where altera_lite is absent.
+- **nushell** (`.chezmoitemplates/nushell/env.nu`): a `{{ if eq .chezmoi.os "linux" }}`
+  prepend, covering `nu` sessions not descended from a bash login shell.
+
+altera_lite is not installed on macOS/Windows, so both additions are Linux-gated.
+
+### Per-OS git email
+
+`dot_gitconfig` became `dot_gitconfig.tmpl`; the `[user] email` is
+`febalbi@microsoft.com` on Windows and `felipe@balbi.sh` on macOS/Linux.
+
+### SSH config reconciliation (live is source of truth)
+
+The repo's `private_dot_ssh/config` was stale relative to the actively-used
+`~/.ssh/config`. It was replaced by the **live** config verbatim (zero regression
+on the hosts in daily use), plus the one repo-only host worth keeping — `irssi`
+(felipebalbi.com : 34732) — aligned to the live smart-card serial
+`cardno:FFFE67143657`. The repo's older `controlmaster`/`controlpersist` niceties
+and the redundant `home` alias were dropped in favour of the live definitions.
 
 ## Success criteria
 

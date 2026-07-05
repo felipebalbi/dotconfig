@@ -39,13 +39,15 @@ home/                 # chezmoi source state
     niri/                           # Arch only (Wayland compositor)
     systemd/user/emacs.service      # Arch only (Emacs daemon unit)
   private_dot_ssh/    # -> ~/.ssh/ (0700); Arch Linux only
-  dot_gitconfig       # -> ~/.gitconfig
+  dot_bashrc          # -> ~/.bashrc  (Arch only; interactive shell + Quartus PATH)
+  dot_profile         # -> ~/.profile (Arch only; login PATH + uwsm session launch)
+  dot_gitconfig.tmpl  # -> ~/.gitconfig (email per-OS: felipe@balbi.sh; Windows febalbi@microsoft.com)
   .chezmoidata/       # packages.yaml: per-OS package lists
   .chezmoiexternal.toml         # emacs.d clone + Aporetic fonts
-  .chezmoiignore                # per-OS exclusions (niri/systemd/ssh are Arch-only)
+  .chezmoiignore                # per-OS exclusions (niri/systemd/ssh/bash are Arch-only)
   run_onchange_before_install-packages.sh.tmpl   # macOS/Arch package install
   run_onchange_before_install-packages.ps1.tmpl  # Windows package install
-  run_once_after_set-defaults.sh.tmpl            # login shell, default terminal, emacs.service
+  run_once_after_set-defaults.sh.tmpl            # login shell (macOS), default terminal, emacs.service
 legacy/               # all previously-used configs, preserved, unmanaged
 docs/                 # design + planning docs
 install.sh            # convenience wrapper around the macOS/Arch one-liner
@@ -63,6 +65,14 @@ install.ps1           # convenience wrapper around the Windows flow
 
 ## Notes
 
+- **Login shell:** nushell is set as the login shell on **macOS** (via `chsh` in
+  `run_once`). On **Arch Linux** the login shell is deliberately left as **bash**
+  for now — `~/.bashrc` and `~/.profile` are managed (the latter also `exec`s the
+  `uwsm`/niri session and builds `PATH`), and nushell still runs inside rio. The
+  Linux login shell can be switched to nushell later.
+- **Quartus/altera (Linux only):** `~/.bashrc` and the nushell `env.nu` add
+  `/home/balbi/altera_lite/25.1std/quartus/bin` to `PATH`. altera_lite is not
+  installed on macOS/Windows, so the entry is Linux-gated (and dir-guarded in bash).
 - **rio default terminal:** set via `$TERMINAL=rio` everywhere, plus
   `xdg-settings` on Arch. macOS has no system-wide default-terminal setting, and
   rio does not implement the Windows console-handoff API, so on those platforms
