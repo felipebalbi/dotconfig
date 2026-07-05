@@ -2,7 +2,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# --- Set nushell as the default login shell ---
+{{ if eq .chezmoi.os "darwin" -}}
+# --- macOS: set nushell as the default login shell ---
+# (Linux intentionally keeps its existing login shell — bash — for now; the
+#  transition to nushell there is deferred. Windows is handled separately.)
 nu_path="$(command -v nu || true)"
 if [ -z "$nu_path" ]; then
     for candidate in /opt/homebrew/bin/nu /usr/local/bin/nu /usr/bin/nu; do
@@ -21,7 +24,6 @@ if [ -n "$nu_path" ]; then
     fi
 fi
 
-{{ if eq .chezmoi.os "darwin" -}}
 # --- macOS: nushell's default config dir is "~/Library/Application Support/nushell";
 #     link it to the chezmoi-managed ~/.config/nushell so the config is found. ---
 nu_xdg="$HOME/.config/nushell"
