@@ -153,7 +153,7 @@ layout {
         // off
 
         // How many logical pixels the ring extends out from the windows.
-        width 4
+        width 3
 
         // Colors can be set in a variety of ways:
         // - CSS named colors: "red"
@@ -161,10 +161,13 @@ layout {
         // - CSS-like notation: "rgb(255, 127, 0)", rgba(), hsl() and a few others.
 
         // Color of the ring on the active monitor.
-        active-color "#7fc8ff"
+        active-color "#00e5ff"
 
         // Color of the ring on inactive monitors.
-        inactive-color "#505050"
+        inactive-color "#2a2350"
+
+        // Synthwave: cyan -> blue neon ring, relative to the whole workspace view.
+        active-gradient from="#00e5ff" to="#29b6f6" angle=45 relative-to="workspace-view"
 
         // You can also use gradients. They take precedence over solid colors.
         // Gradients are rendered the same as CSS linear-gradient(angle, from, to).
@@ -202,7 +205,7 @@ layout {
     // You can enable drop shadows for windows.
     shadow {
         // Uncomment the next line to enable shadows.
-        // on
+        on
 
         // By default, the shadow draws only around its window, and not behind it.
         // Uncomment this setting to make the shadow draw behind its window.
@@ -230,10 +233,10 @@ layout {
         spread 5
 
         // Offset moves the shadow relative to the window.
-        offset x=0 y=5
+        offset x=0 y=0
 
         // You can also change the shadow color and opacity.
-        color "#0007"
+        color "#00e5ff40"
     }
 
     // Struts shrink the area occupied by windows, similarly to layer-shell panels.
@@ -295,8 +298,31 @@ animations {
     // Uncomment to turn off all animations.
     // off
 
-    // Slow down all animations by this factor. Values below 1 speed them up instead.
-    // slowdown 3.0
+    // Speed everything up slightly for a snappy feel.
+    slowdown 0.9
+
+    // Punchy, springy motion to match the synthwave vibe.
+    window-open {
+        spring damping-ratio=0.68 stiffness=800 epsilon=0.0001
+    }
+    window-close {
+        spring damping-ratio=0.90 stiffness=760 epsilon=0.0001
+    }
+    window-movement {
+        spring damping-ratio=0.82 stiffness=680 epsilon=0.0001
+    }
+    window-resize {
+        spring damping-ratio=0.90 stiffness=760 epsilon=0.0001
+    }
+    workspace-switch {
+        spring damping-ratio=0.90 stiffness=640 epsilon=0.0001
+    }
+    horizontal-view-movement {
+        spring damping-ratio=0.82 stiffness=640 epsilon=0.0001
+    }
+    overview-open-close {
+        spring damping-ratio=0.90 stiffness=700 epsilon=0.0001
+    }
 }
 
 // Window rules let you adjust behavior for individual windows.

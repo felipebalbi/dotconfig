@@ -1,0 +1,29 @@
+# Managed by chezmoi (home/dot_local/share/vicinae/themes/synthwave.toml)
+# Synthwave / Outrun palette for the vicinae launcher.
+
+[meta]
+version = 1
+name = "Synthwave"
+description = "Outrun neon — hot magenta, cyan and sunset on deep indigo."
+variant = "dark"
+
+[colors.core]
+background = "#0F0A1E"           # deep indigo-black
+foreground = "#F0E9FF"           # near-white
+secondary_background = "#1A1330" # raised surface
+border = "#3A2A66"
+accent = "#FF2D95"               # hot magenta
+
+[colors.accents]
+blue = "#29B6F6"
+green = "#5AF7C0"
+magenta = "#FF2D95"
+orange = "#FF9E64"
+purple = "#B967FF"
+red = "#FF3B6B"
+yellow = "#FFD76F"
+cyan = "#00E5FF"
+
+[colors.list.item.selection]
+background = "#251A42"
+secondary_background = "#2F2350"

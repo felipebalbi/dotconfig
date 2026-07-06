@@ -1,8 +1,9 @@
 {{- $nu := lookPath "nu" -}}
 # See the full configuration reference: https://rioterm.com/docs/config
 
-# Dark theme (loaded from themes/catppuccin-mocha.toml beside this file)
-theme = "catppuccin-mocha"
+# Dark theme: synthwave on the Arch/niri box, Catppuccin Mocha on macOS/Windows.
+# (Theme files live in themes/ beside this config.)
+theme = {{ if eq .chezmoi.os "linux" }}"synthwave"{{ else }}"catppuccin-mocha"{{ end }}
 
 [shell]
 program = {{ if $nu }}{{ $nu | quote }}{{ else }}"nu"{{ end }}

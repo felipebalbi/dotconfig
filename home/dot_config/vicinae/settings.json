@@ -1,0 +1,10 @@
+// Managed by chezmoi (home/dot_config/vicinae/settings.json)
+// Only the theme is pinned here; vicinae merges this over its defaults.
+{
+  "$schema": "https://vicinae.com/schemas/config.json",
+  "theme": {
+    "dark": {
+      "name": "synthwave"
+    }
+  }
+}

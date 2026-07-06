@@ -28,7 +28,13 @@ packages:
       - starship
       - rio
       - niri
-      - emacs
+      - waybar
+      - hyprpaper
+      - vicinae
+      - niri-utils
+      - xwayland-satellite
+      - polkit-kde-agent
+      - emacs-wayland
       - git
       - gnupg
       - ripgrep

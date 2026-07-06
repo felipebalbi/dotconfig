@@ -1,6 +1,12 @@
 {{ if ne .chezmoi.os "linux" -}}
 .config/niri
 .config/systemd
+.config/waybar
+.config/hypr
+.config/niri-lock
+.config/vicinae
+.local/share/vicinae
+wallpaper
 .ssh
 # bash is the Linux login shell; macOS/Windows use nushell (see run_once).
 .bashrc
