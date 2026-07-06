@@ -2,7 +2,6 @@
 .config/niri
 .config/systemd
 .config/waybar
-.config/hypr
 .config/niri-lock
 .config/vicinae
 .local/share/vicinae

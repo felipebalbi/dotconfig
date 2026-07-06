@@ -29,7 +29,7 @@ packages:
       - rio
       - niri
       - waybar
-      - hyprpaper
+      - swaybg
       - vicinae
       - niri-utils
       - xwayland-satellite

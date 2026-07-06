@@ -263,8 +263,9 @@ layout {
 // start xwayland-satellite
 spawn-at-startup "xwayland-satellite"
 
-// start hyprpaper for background image
-spawn-at-startup "hyprpaper"
+// start swaybg for the background image
+// (niri does no shell expansion, so run via `sh -c` to expand $HOME)
+spawn-at-startup "sh" "-c" "swaybg -i $HOME/wallpaper/atari.png -m fill"
 
 // start polkit agent
 spawn-at-startup "/usr/lib/polkit-kde-authentication-agent-1"
