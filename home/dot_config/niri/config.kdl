@@ -260,8 +260,10 @@ layout {
 // waybar is starting with systemd "wants" service
 // spawn-at-startup "waybar"
 
-// start xwayland-satellite
-spawn-at-startup "xwayland-satellite"
+// xwayland-satellite is auto-started on demand by niri (>= 25.08).
+// Do NOT spawn it manually or set DISPLAY manually below: doing both
+// creates a second xwayland-satellite instance that fights over the
+// Wayland selection and corrupts the clipboard (breaks paste into Brave).
 
 // start swaybg for the background image
 // (niri does no shell expansion, so run via `sh -c` to expand $HOME)
@@ -272,10 +274,6 @@ spawn-at-startup "/usr/lib/polkit-kde-authentication-agent-1"
 
 // start vicinae server
 spawn-at-startup "vicinae" "server"
-
-environment {
-        DISPLAY ":0"
-}
 
 // Uncomment this line to ask the clients to omit their client-side decorations if possible.
 // If the client will specifically ask for CSD, the request will be honored.
