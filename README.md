@@ -64,6 +64,17 @@ the daemon supplies an installed notification-center command, use that same
 command for the Niri binding and the Waybar bell click. Both are currently
 unbound.
 
+## Idle and lock
+
+Niri starts the `niri-idle.service` user unit. It locks with gtklock after five
+minutes, powers displays off after ten minutes, and wakes them on activity.
+It also locks before suspend and on a logind lock request.
+
+Check the service with `systemctl --user status niri-idle.service`. To test an
+immediate lock, run `loginctl lock-session` from the Niri session and unlock
+normally. To test both idle timers, leave the desktop untouched for ten minutes,
+then wake the display and confirm the lock screen still requires a password.
+
 ## Session checks
 
 After applying on Arch, run `niri validate`. In a new Niri session, check the

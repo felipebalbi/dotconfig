@@ -1,0 +1,9 @@
+[Unit]
+Description=Idle lock and display power management for Niri
+PartOf=graphical-session.target
+After=graphical-session.target
+Requisite=graphical-session.target
+
+[Service]
+ExecStart=/usr/bin/swayidle -w -C %h/.config/swayidle/config
+Restart=on-failure

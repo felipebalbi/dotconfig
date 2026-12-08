@@ -153,6 +153,7 @@ environment {
 
 // Start the user unit so an existing systemd dependency does not launch a second bar.
 spawn-at-startup "systemctl" "--user" "start" "waybar.service"
+spawn-at-startup "systemctl" "--user" "start" "niri-idle.service"
 
 // xwayland-satellite is auto-started on demand by niri (>= 25.08).
 // Do NOT spawn it manually or set DISPLAY manually below: doing both

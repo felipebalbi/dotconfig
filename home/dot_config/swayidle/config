@@ -1,0 +1,6 @@
+# Lock after 5 minutes and turn off the displays after 10 minutes.
+timeout 300 'gtklock --daemonize --config "$HOME/.config/niri-lock/config.ini"'
+timeout 600 'niri msg action power-off-monitors' resume 'niri msg action power-on-monitors'
+
+lock 'gtklock --daemonize --config "$HOME/.config/niri-lock/config.ini"'
+before-sleep 'gtklock --daemonize --config "$HOME/.config/niri-lock/config.ini"'

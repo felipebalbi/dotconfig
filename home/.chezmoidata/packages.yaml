@@ -38,6 +38,7 @@ packages:
       - pipewire-pulse
       - pavucontrol
       - swaybg
+      - swayidle
       - vicinae
       - niri-utils
       - xwayland-satellite

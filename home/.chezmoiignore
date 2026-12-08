@@ -9,6 +9,7 @@
 .config/mako
 .config/niri
 .config/niri-lock
+.config/swayidle
 .config/systemd
 .config/vicinae
 .config/waybar
