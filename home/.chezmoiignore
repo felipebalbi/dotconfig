@@ -1,31 +1,26 @@
-{{ if ne .chezmoi.os "linux" -}}
-.config/niri
-.config/systemd
-.config/waybar
-.config/niri-lock
-.config/vicinae
-.local/share/vicinae
-wallpaper
-.ssh
-# bash is the Linux login shell; macOS/Windows use nushell (see run_once).
+{{ $arch := and (eq .chezmoi.os "linux") (eq .chezmoi.osRelease.id "arch") -}}
+{{ if not $arch -}}
 .bashrc
 .profile
+.config/environment.d/60-terminal.conf
+.config/ghostty
+.config/niri
+.config/niri-lock
+.config/systemd
+.config/vicinae
+.config/waybar
+.config/xdg-terminals.list
+.local/bin/niri-session-menu
+.local/share/vicinae
+.ssh
+wallpaper
 {{ end -}}
 
-{{ if eq .chezmoi.os "windows" -}}
-# Rio and Nushell live under AppData on Windows (see AppData/ source tree).
+{{ if ne .chezmoi.os "darwin" -}}
 .config/rio
-.config/nushell
-{{ else -}}
-# AppData targets are Windows-only.
-AppData
+Library
 {{ end -}}
 
-{{ if eq .chezmoi.os "darwin" -}}
-# On macOS nushell reads ~/Library/Application Support/nushell (XDG is ignored),
-# so the .config/nushell copy would be dead weight — deploy only the Library tree.
-.config/nushell
-{{ else -}}
-# The macOS "Application Support" tree is darwin-only.
-Library
+{{ if not (or $arch (eq .chezmoi.os "darwin")) -}}
+**
 {{ end -}}

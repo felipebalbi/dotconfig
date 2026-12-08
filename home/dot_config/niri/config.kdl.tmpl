@@ -63,42 +63,8 @@ input {
     focus-follows-mouse max-scroll-amount="0%"
 }
 
-// You can configure outputs by their name, which you can find
-// by running `niri msg outputs` while inside a niri instance.
-// The built-in laptop monitor is usually called "eDP-1".
-// Find more information on the wiki:
-// https://github.com/YaLTeR/niri/wiki/Configuration:-Outputs
-// Remember to uncomment the node by removing "/-"!
-output "HDMI-A-1" {
-    // Uncomment this line to disable this output.
-    // off
-
-    // Resolution and, optionally, refresh rate of the output.
-    // The format is "<width>x<height>" or "<width>x<height>@<refresh rate>".
-    // If the refresh rate is omitted, niri will pick the highest refresh rate
-    // for the resolution.
-    // If the mode is omitted altogether or is invalid, niri will pick one automatically.
-    // Run `niri msg outputs` while inside a niri instance to list all outputs and their modes.
-    mode "3840x2160@30.000"
-
-    // You can use integer or fractional scale, for example use 1.5 for 150% scale.
-    scale 1
-
-    // Transform allows to rotate the output counter-clockwise, valid values are:
-    // normal, 90, 180, 270, flipped, flipped-90, flipped-180 and flipped-270.
-    transform "normal"
-
-    // Position of the output in the global coordinate space.
-    // This affects directional monitor actions like "focus-monitor-left", and cursor movement.
-    // The cursor can only move between directly adjacent outputs.
-    // Output scale and rotation has to be taken into account for positioning:
-    // outputs are sized in logical, or scaled, pixels.
-    // For example, a 3840×2160 output with scale 2.0 will have a logical size of 1920×1080,
-    // so to put another output directly adjacent to it on the right, set its x to 1920.
-    // If the position is unset or results in an overlap, the output is instead placed
-    // automatically.
-    position x=0 y=0
-}
+// Machine-specific output settings live in this adjacent file.
+include optional=true "outputs.kdl"
 
 // Settings that influence how windows are positioned and sized.
 // Find more information on the wiki:
@@ -136,107 +102,20 @@ layout {
     // If you leave the brackets empty, the windows themselves will decide their initial width.
     // default-column-width {}
 
-    // By default focus ring and border are rendered as a solid background rectangle
-    // behind windows. That is, they will show up through semitransparent windows.
-    // This is because windows using client-side decorations can have an arbitrary shape.
-    //
-    // If you dont like that, you should uncomment `prefer-no-csd` below.
-    // Niri will draw focus ring and border *around* windows that agree to omit their
-    // client-side decorations.
-    //
-    // Alternatively, you can override it with a window rule called
-    // `draw-border-with-background`.
+    background-color "{{ .desktopPalette.charcoal }}"
 
-    // You can change how the focus ring looks.
     focus-ring {
-        // Uncomment this line to disable the focus ring.
-        // off
-
-        // How many logical pixels the ring extends out from the windows.
-        width 3
-
-        // Colors can be set in a variety of ways:
-        // - CSS named colors: "red"
-        // - RGB hex: "#rgb", "#rgba", "#rrggbb", "#rrggbbaa"
-        // - CSS-like notation: "rgb(255, 127, 0)", rgba(), hsl() and a few others.
-
-        // Color of the ring on the active monitor.
-        active-color "#00e5ff"
-
-        // Color of the ring on inactive monitors.
-        inactive-color "#2a2350"
-
-        // Synthwave: cyan -> blue neon ring, relative to the whole workspace view.
-        active-gradient from="#00e5ff" to="#29b6f6" angle=45 relative-to="workspace-view"
-
-        // You can also use gradients. They take precedence over solid colors.
-        // Gradients are rendered the same as CSS linear-gradient(angle, from, to).
-        // The angle is the same as in linear-gradient, and is optional,
-        // defaulting to 180 (top-to-bottom gradient).
-        // You can use any CSS linear-gradient tool on the web to set these up.
-        // Changing the color space is also supported, check the wiki for more info.
-        //
-        // active-gradient from="#80c8ff" to="#bbddff" angle=45
-
-        // You can also color the gradient relative to the entire view
-        // of the workspace, rather than relative to just the window itself.
-        // To do that, set relative-to="workspace-view".
-        //
-        // inactive-gradient from="#505050" to="#808080" angle=45 relative-to="workspace-view"
+        width 2
+        active-color "{{ .desktopPalette.blue }}"
+        inactive-color "{{ .desktopPalette.slate }}"
     }
 
-    // You can also add a border. It is similar to the focus ring, but always visible.
-    border {
-        // The settings are the same as for the focus ring.
-        // If you enable the border, you probably want to disable the focus ring.
-        off
-
-        width 4
-        active-color "#ffc87f"
-        inactive-color "#505050"
-
-        // Color of the border around windows that request your attention.
-        urgent-color "#9b0000"
-
-        // active-gradient from="#ffbb66" to="#ffc880" angle=45 relative-to="workspace-view"
-        // inactive-gradient from="#505050" to="#808080" angle=45 relative-to="workspace-view"
-    }
-
-    // You can enable drop shadows for windows.
     shadow {
-        // Uncomment the next line to enable shadows.
         on
-
-        // By default, the shadow draws only around its window, and not behind it.
-        // Uncomment this setting to make the shadow draw behind its window.
-        //
-        // Note that niri has no way of knowing about the CSD window corner
-        // radius. It has to assume that windows have square corners, leading to
-        // shadow artifacts inside the CSD rounded corners. This setting fixes
-        // those artifacts.
-        // 
-        // However, instead you may want to set prefer-no-csd and/or
-        // geometry-corner-radius. Then, niri will know the corner radius and
-        // draw the shadow correctly, without having to draw it behind the
-        // window. These will also remove client-side shadows if the window
-        // draws any.
-        // 
-        // draw-behind-window true
-
-        // You can change how shadows look. The values below are in logical
-        // pixels and match the CSS box-shadow properties.
-
-        // Softness controls the shadow blur radius.
-        softness 30
-
-        // Spread expands the shadow.
-        spread 5
-
-        // Offset moves the shadow relative to the window.
-        offset x=0 y=0
-
-        // You can also change the shadow color and opacity.
-        color "#00e5ff40"
+        softness 18
+        spread 2
+        offset x=0 y=4
+        color "#00000055"
     }
 
     // Struts shrink the area occupied by windows, similarly to layer-shell panels.
@@ -257,8 +136,12 @@ layout {
 // which may be more convenient to use.
 // See the binds section below for more spawn examples.
 
-// waybar is starting with systemd "wants" service
-// spawn-at-startup "waybar"
+environment {
+    TERMINAL "ghostty"
+}
+
+// Start the user unit so an existing systemd dependency does not launch a second bar.
+spawn-at-startup "systemctl" "--user" "start" "waybar.service"
 
 // xwayland-satellite is auto-started on demand by niri (>= 25.08).
 // Do NOT spawn it manually or set DISPLAY manually below: doing both
@@ -267,7 +150,7 @@ layout {
 
 // start swaybg for the background image
 // (niri does no shell expansion, so run via `sh -c` to expand $HOME)
-spawn-at-startup "sh" "-c" "swaybg -i $HOME/wallpaper/atari.png -m fill"
+spawn-at-startup "sh" "-c" "image=\"${ATARI_WALLPAPER:-$HOME/wallpaper/atari.png}\"; if [ -r \"$image\" ]; then exec swaybg -i \"$image\" -m fill; fi; exec swaybg -c '{{ .desktopPalette.charcoal }}'"
 
 // start polkit agent
 spawn-at-startup "/usr/lib/polkit-kde-authentication-agent-1"
@@ -300,7 +183,7 @@ animations {
     // Speed everything up slightly for a snappy feel.
     slowdown 0.9
 
-    // Punchy, springy motion to match the synthwave vibe.
+    // Spring animations for window and workspace changes.
     window-open {
         spring damping-ratio=0.68 stiffness=800 epsilon=0.0001
     }
@@ -372,14 +255,12 @@ binds {
     Mod+Shift+Slash { show-hotkey-overlay; }
 
     // Suggested binds for running programs: terminal, app launcher, screen locker.
-    Mod+Return hotkey-overlay-title="Open a Terminal: rio" { spawn "rio"; }
-    Mod+D repeat=false hotkey-overlay-title="Run an Application: fuzzel" { spawn "vicinae" "toggle"; }
+    Mod+Return hotkey-overlay-title="Open Ghostty" { spawn "ghostty"; }
+    Mod+D repeat=false hotkey-overlay-title="Open Vicinae" { spawn "vicinae" "toggle"; }
     Mod+L hotkey-overlay-title="Lock the Screen: niri-lock" { spawn "niri-lock"; }
     Mod+E hotkey-overlay-title="Run emacsclient" { spawn "emacsclient" "-c"; }
 
-    // You can also use a shell. Do this if you need pipes, multiple commands, etc.
-    // Note: the entire command goes as a single argument in the end.
-    // Mod+T { spawn "bash" "-c" "notify-send hello && exec rio"; }
+    // Mod+Shift+N is reserved for the future notification center.
 
     // Example volume keys mappings for PipeWire & WirePlumber.
     // The allow-when-locked=true property makes them work even when the session is locked.

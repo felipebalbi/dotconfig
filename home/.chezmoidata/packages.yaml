@@ -1,5 +1,5 @@
 # Bare-minimum toolset, per package-manager identifiers.
-# Consumed by run_onchange_before_install-packages.{sh,ps1}.tmpl.
+# Consumed by run_onchange_before_install-packages.sh.tmpl.
 packages:
   # macOS — Homebrew
   darwin:
@@ -24,11 +24,16 @@ packages:
   # Arch Linux — installed via paru (also resolves official-repo packages)
   linux:
     paru:
-      - nushell
+      - bash
       - starship
-      - rio
+      - ghostty
+      - xdg-terminal-exec
       - niri
       - waybar
+      - uwsm
+      - wireplumber
+      - pipewire-pulse
+      - pavucontrol
       - swaybg
       - vicinae
       - niri-utils
@@ -46,21 +51,3 @@ packages:
       - git-delta
       - jq
       - ttf-nerd-fonts-symbols-mono
-
-  # Windows — winget
-  windows:
-    winget:
-      - Nushell.Nushell
-      - Starship.Starship
-      - raphamorim.rio
-      - GNU.Emacs
-      - Git.Git
-      - GnuPG.GnuPG
-      - BurntSushi.ripgrep.MSVC
-      - sharkdp.fd
-      - junegunn.fzf
-      - sharkdp.bat
-      - eza-community.eza
-      - ajeetdsouza.zoxide
-      - dandavison.delta
-      - jqlang.jq

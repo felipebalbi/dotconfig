@@ -1,10 +1,16 @@
-// Managed by chezmoi (home/dot_config/vicinae/settings.json)
-// Only the theme is pinned here; vicinae merges this over its defaults.
 {
   "$schema": "https://vicinae.com/schemas/config.json",
+  "font": {
+    "normal": {
+      "family": "Aporetic Sans"
+    }
+  },
   "theme": {
+    "light": {
+      "name": "phosphor"
+    },
     "dark": {
-      "name": "synthwave"
+      "name": "phosphor"
     }
   }
 }

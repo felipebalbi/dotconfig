@@ -1,0 +1,14 @@
+{{- if and (eq .chezmoi.os "linux") (eq .chezmoi.osRelease.id "arch") -}}
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Read the account database so a stale session's SHELL cannot trigger chsh.
+account="$(getent passwd "$(id -un)")"
+login_shell="${account##*:}"
+if [[ "$(readlink -f -- "$login_shell")" != "$(readlink -f -- /bin/bash)" ]]; then
+    chsh -s /bin/bash
+fi
+
+fc-cache
+systemctl --user enable emacs.service
+{{- end }}

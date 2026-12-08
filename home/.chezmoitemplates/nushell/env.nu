@@ -1,22 +1,11 @@
 # Managed by chezmoi.
 
-# rio is the default terminal everywhere.
 $env.TERMINAL = "rio"
 
-{{ if eq .chezmoi.os "darwin" -}}
-# macOS GUI/login shells often lack Homebrew's bin dirs; ensure brew-installed
-# tools (starship, zoxide, eza, ...) resolve in nushell sessions.
+# macOS GUI/login shells can lack Homebrew directories.
 $env.PATH = ($env.PATH | prepend ["/opt/homebrew/bin" "/opt/homebrew/sbin" "/usr/local/bin"] | uniq)
 
-{{ end -}}
-{{ if eq .chezmoi.os "linux" -}}
-# Intel/Altera Quartus Prime (altera_lite) CLI tools. Linux-only — altera_lite is
-# not installed on macOS/Windows. bash also sets this (see dot_bashrc); this entry
-# covers nu sessions not descended from a bash login shell.
-$env.PATH = ($env.PATH | prepend "/home/balbi/altera_lite/25.1std/quartus/bin" | uniq)
-
-{{ end -}}
-# ghcup-installed GHC / cabal / HLS live under ~/.ghcup/bin (macOS and Linux).
+# ghcup-installed GHC / cabal / HLS live under ~/.ghcup/bin.
 # The tilde must be expanded explicitly — nushell does not expand ~ inside PATH
 # list entries, so a literal "~/.ghcup/bin" would never resolve.
 $env.PATH = ($env.PATH | prepend ("~/.ghcup/bin" | path expand --no-symlink) | uniq)

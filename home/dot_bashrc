@@ -1,27 +1,7 @@
-#
-# /etc/bash.bashrc
-#
+[[ $- == *i* ]] || return
 
-# If not running interactively, don't do anything
-[[ $- != *i* ]] && return
-
-[[ $DISPLAY ]] && shopt -s checkwinsize
-
-GREEN="\[$(tput setaf 78)\]"
-GRAY="\[$(tput setaf 93)\]"
-RESET="\[$(tput sgr0)\]"
-
-PS1="${GREEN}\u${RESET}${GRAY}@\h ${RESET}${GREEN}\W${RESET}> "
-
-case ${TERM} in
-  xterm*|rxvt*|Eterm|aterm|kterm|gnome*|alacritty*|foot*)
-    PROMPT_COMMAND=${PROMPT_COMMAND:+$PROMPT_COMMAND; }'printf "\033]0;%s@%s:%s\007" "${USER}" "${HOSTNAME%%.*}" "${PWD/#$HOME/\~}"'
-
-    ;;
-  screen*)
-    PROMPT_COMMAND=${PROMPT_COMMAND:+$PROMPT_COMMAND; }'printf "\033_%s@%s:%s\033\\" "${USER}" "${HOSTNAME%%.*}" "${PWD/#$HOME/\~}"'
-    ;;
-esac
+shopt -s checkwinsize
+export TERMINAL=ghostty
 
 alias ls='ls --color'
 alias e='emacsclient -nw'
@@ -30,22 +10,10 @@ alias xmake='make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu-'
 
 [ -r /usr/share/bash-completion/bash_completion   ] && . /usr/share/bash-completion/bash_completion
 
-# ~/.bashrc
+if command -v starship >/dev/null 2>&1; then
+    eval "$(starship init bash)"
+fi
 
-eval "$(starship init bash)"
-
-# ledger-cli
-export LEDGER_FILE=/home/balbi/finances/main.ledger
-
-[ -f "/home/balbi/.ghcup/env" ] && . "/home/balbi/.ghcup/env" # ghcup-env
-export QSYS_ROOTDIR="/home/balbi/altera_lite/25.1std/quartus/sopc_builder/bin"
-
-# Added by Quartus Prime software
-export SALT_LICENSE_FILE="$SALT_LICENSE_FILE;/home/balbi/.altera.quartus/questa_lic.dat"
-
-# Put the Quartus Prime tools (quartus, quartus_sh, jtagconfig, ...) on PATH.
-# Guarded so nested/repeat shells do not stack duplicate entries, and so it is a
-# no-op on machines where altera_lite is not installed (macOS/Windows).
-if [[ -d /home/balbi/altera_lite/25.1std/quartus/bin && ":$PATH:" != *":/home/balbi/altera_lite/25.1std/quartus/bin:"* ]]; then
-    export PATH="/home/balbi/altera_lite/25.1std/quartus/bin:$PATH"
+if [[ -r "$HOME/.config/bash/local.sh" ]]; then
+    . "$HOME/.config/bash/local.sh"
 fi

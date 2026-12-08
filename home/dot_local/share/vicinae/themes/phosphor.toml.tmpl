@@ -1,0 +1,27 @@
+[meta]
+version = 1
+name = "Phosphor"
+variant = "dark"
+inherits = "vicinae-dark"
+
+[colors.core]
+background = "{{ .desktopPalette.slate }}"
+foreground = "{{ .desktopPalette.text }}"
+secondary_background = "{{ .desktopPalette.charcoal }}"
+border = "{{ .desktopPalette.charcoal }}"
+accent = "{{ .desktopPalette.blue }}"
+accent_foreground = "{{ .desktopPalette.slate }}"
+
+[colors.accents]
+blue = "{{ .desktopPalette.blue }}"
+
+[colors.text]
+muted = "{{ .desktopPalette.muted }}"
+placeholder = "{{ .desktopPalette.muted }}"
+selection = { background = "colors.core.accent", foreground = "colors.core.accent_foreground" }
+
+[colors.list.item.selection]
+background = "colors.core.accent"
+foreground = "colors.core.accent_foreground"
+secondary_background = "colors.core.accent"
+secondary_foreground = "colors.core.accent_foreground"

@@ -1,38 +1,37 @@
-{{- if ne .chezmoi.os "windows" -}}
+{{- $arch := and (eq .chezmoi.os "linux") (eq .chezmoi.osRelease.id "arch") -}}
+{{- if or (eq .chezmoi.os "darwin") $arch -}}
 #!/usr/bin/env bash
 set -euo pipefail
 
 # chezmoi re-runs this whenever the rendered content (i.e. the package list) changes.
 
-os="{{ .chezmoi.os }}"
-
-if [ "$os" = "darwin" ]; then
-    if ! command -v brew >/dev/null 2>&1; then
-        echo "==> Installing Homebrew"
-        NONINTERACTIVE=1 /bin/bash -c \
-            "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-        if [ -x /opt/homebrew/bin/brew ]; then
-            eval "$(/opt/homebrew/bin/brew shellenv)"
-        elif [ -x /usr/local/bin/brew ]; then
-            eval "$(/usr/local/bin/brew shellenv)"
-        fi
+{{ if eq .chezmoi.os "darwin" -}}
+if ! command -v brew >/dev/null 2>&1; then
+    echo "==> Installing Homebrew"
+    NONINTERACTIVE=1 /bin/bash -c \
+        "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+    if [ -x /opt/homebrew/bin/brew ]; then
+        eval "$(/opt/homebrew/bin/brew shellenv)"
+    elif [ -x /usr/local/bin/brew ]; then
+        eval "$(/usr/local/bin/brew shellenv)"
     fi
-    echo "==> Installing Homebrew formulae"
-    brew install {{ range .packages.darwin.brews }}{{ . | quote }} {{ end }}
-    echo "==> Installing Homebrew casks"
-    brew install --cask {{ range .packages.darwin.casks }}{{ . | quote }} {{ end }}
-
-elif [ "$os" = "linux" ]; then
-    # Arch Linux only.
-    if ! command -v paru >/dev/null 2>&1; then
-        echo "==> Bootstrapping paru (AUR helper)"
-        sudo pacman -S --needed --noconfirm base-devel git
-        tmpdir="$(mktemp -d)"
-        git clone https://aur.archlinux.org/paru-bin.git "$tmpdir/paru-bin"
-        ( cd "$tmpdir/paru-bin" && makepkg -si --noconfirm )
-        rm -rf "$tmpdir"
-    fi
-    echo "==> Installing packages via paru"
-    paru -S --needed --noconfirm {{ range .packages.linux.paru }}{{ . | quote }} {{ end }}
 fi
+echo "==> Installing Homebrew formulae"
+brew install {{ range .packages.darwin.brews }}{{ . | quote }} {{ end }}
+echo "==> Installing Homebrew casks"
+brew install --cask {{ range .packages.darwin.casks }}{{ . | quote }} {{ end }}
+
+{{ else -}}
+# Arch Linux only.
+if ! command -v paru >/dev/null 2>&1; then
+    echo "==> Bootstrapping paru (AUR helper)"
+    sudo pacman -S --needed --noconfirm base-devel git
+    tmpdir="$(mktemp -d)"
+    git clone https://aur.archlinux.org/paru-bin.git "$tmpdir/paru-bin"
+    ( cd "$tmpdir/paru-bin" && makepkg -si --noconfirm )
+    rm -rf "$tmpdir"
+fi
+echo "==> Installing packages via paru"
+paru -S --needed --noconfirm {{ range .packages.linux.paru }}{{ . | quote }} {{ end }}
+{{ end -}}
 {{- end -}}

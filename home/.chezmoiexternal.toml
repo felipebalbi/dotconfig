@@ -1,9 +1,9 @@
+{{- if or (eq .chezmoi.os "darwin") (and (eq .chezmoi.os "linux") (eq .chezmoi.osRelease.id "arch")) -}}
 [".config/emacs"]
     type = "git-repo"
     url = "https://github.com/felipebalbi/emacs.d.git"
     refreshPeriod = "168h"
 
-{{- if ne .chezmoi.os "windows" }}
 {{- $fontDir := ".local/share/fonts/aporetic" }}
 {{- if eq .chezmoi.os "darwin" }}{{ $fontDir = "Library/Fonts" }}{{ end }}
 

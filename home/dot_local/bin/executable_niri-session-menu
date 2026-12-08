@@ -1,0 +1,10 @@
+#!/bin/sh
+set -eu
+
+choice=$(printf '%s\n' 'Lock screen' 'Log out' |
+    vicinae dmenu --no-section --placeholder 'Session' --format data) || exit 0
+
+case "$choice" in
+    'Lock screen') exec niri-lock ;;
+    'Log out') exec niri msg action quit ;;
+esac

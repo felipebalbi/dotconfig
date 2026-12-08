@@ -1,9 +1,7 @@
 *~
 *.errors
-/xmonad/xmonad-x86_64-linux
 *.hi
 *.o
-/xmonad/prompt-history
 /guix/current
 /guix/nonguix-key.pub
 .superpowers/

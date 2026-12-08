@@ -1,11 +1,8 @@
-{{- if ne .chezmoi.os "windows" -}}
+{{- if eq .chezmoi.os "darwin" -}}
 #!/usr/bin/env bash
 set -euo pipefail
 
-{{ if eq .chezmoi.os "darwin" -}}
 # --- macOS: set nushell as the default login shell ---
-# (Linux intentionally keeps its existing login shell — bash — for now; the
-#  transition to nushell there is deferred. Windows is handled separately.)
 nu_path="$(command -v nu || true)"
 if [ -z "$nu_path" ]; then
     for candidate in /opt/homebrew/bin/nu /usr/local/bin/nu /usr/bin/nu; do
@@ -38,18 +35,3 @@ elif [ ! -e "$nu_app_support" ]; then
     ln -s "$nu_xdg" "$nu_app_support"
 fi
 {{- end }}
-
-{{ if eq .chezmoi.os "linux" -}}
-# --- Arch Linux: rio as the default terminal + refresh font cache ---
-if command -v xdg-settings >/dev/null 2>&1; then
-    xdg-settings set default-terminal-emulator rio.desktop 2>/dev/null || true
-fi
-if command -v fc-cache >/dev/null 2>&1; then
-    fc-cache -f >/dev/null 2>&1 || true
-fi
-# --- Arch Linux: enable the Emacs user service (how Emacs runs as a daemon) ---
-if command -v systemctl >/dev/null 2>&1; then
-    systemctl --user enable emacs.service 2>/dev/null || true
-fi
-{{- end }}
-{{- end -}}
