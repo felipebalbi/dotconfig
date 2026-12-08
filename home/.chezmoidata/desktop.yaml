@@ -1,6 +1,8 @@
 desktopPalette:
   charcoal: "#2A2D32"
   slate: "#192534"
+  bar: "#101820"
+  notification: "#403843"
   text: "#E8E2D4"
   muted: "#A1AEC0"
   blue: "#85B8FF"

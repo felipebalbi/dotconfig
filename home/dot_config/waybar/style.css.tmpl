@@ -1,5 +1,6 @@
 @define-color charcoal {{ .desktopPalette.charcoal }};
 @define-color slate {{ .desktopPalette.slate }};
+@define-color bar {{ .desktopPalette.bar }};
 @define-color text {{ .desktopPalette.text }};
 @define-color muted {{ .desktopPalette.muted }};
 @define-color blue {{ .desktopPalette.blue }};
@@ -11,7 +12,7 @@
 }
 
 window#waybar {
-  background: @slate;
+  background: @bar;
   color: @text;
   box-shadow: inset 0 -1px alpha(@muted, 0.32);
 }
