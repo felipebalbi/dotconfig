@@ -1,11 +1,34 @@
+{{- $p := .desktopPalette -}}
 command = /bin/bash
 font-family = Aporetic Serif Mono
 font-family = Symbols Nerd Font Mono
 font-size = 16
-background = {{ .desktopPalette.slate }}
-foreground = {{ .desktopPalette.text }}
-cursor-color = {{ .desktopPalette.blue }}
-selection-background = {{ .desktopPalette.blue }}
-selection-foreground = {{ .desktopPalette.slate }}
+background = {{ $p.slate }}
+foreground = {{ $p.text }}
+window-theme = ghostty
+cursor-color = {{ $p.blue }}
+cursor-text = {{ $p.slate }}
+selection-background = {{ $p.blue }}
+selection-foreground = {{ $p.slate }}
+minimum-contrast = 4.5
+faint-opacity = 0.85
 window-padding-x = 12
 window-padding-y = 10
+
+# Keep ANSI black usable as a background. Ghostty adjusts low-contrast text.
+palette = 0={{ $p.charcoal }}
+palette = 1={{ $p.red }}
+palette = 2={{ $p.green }}
+palette = 3={{ $p.amber }}
+palette = 4={{ $p.blue }}
+palette = 5={{ $p.violet }}
+palette = 6={{ $p.teal }}
+palette = 7={{ $p.text }}
+palette = 8={{ $p.bright.muted }}
+palette = 9={{ $p.bright.red }}
+palette = 10={{ $p.bright.green }}
+palette = 11={{ $p.bright.amber }}
+palette = 12={{ $p.bright.blue }}
+palette = 13={{ $p.bright.violet }}
+palette = 14={{ $p.bright.teal }}
+palette = 15={{ $p.bright.white }}

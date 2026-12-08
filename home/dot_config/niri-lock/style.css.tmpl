@@ -1,0 +1,96 @@
+@define-color charcoal {{ .desktopPalette.charcoal }};
+@define-color slate {{ .desktopPalette.slate }};
+@define-color text {{ .desktopPalette.text }};
+@define-color muted {{ .desktopPalette.muted }};
+@define-color blue {{ .desktopPalette.blue }};
+@define-color blue_hover {{ .desktopPalette.bright.blue }};
+@define-color red {{ .desktopPalette.red }};
+@define-color amber {{ .desktopPalette.amber }};
+
+window {
+  background: @charcoal;
+  color: @text;
+  font-family: "Aporetic Sans", sans-serif;
+  font-size: 16px;
+}
+
+#body {
+  margin: 0;
+  padding: 28px 36px;
+  border-radius: 12px;
+  background: @slate;
+}
+
+#clock-label {
+  color: @text;
+  font-size: 64px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+#date-label {
+  color: @text;
+  font-size: 18px;
+  margin-bottom: 24px;
+}
+
+#input-label {
+  color: @text;
+}
+
+#input-field {
+  min-height: 40px;
+  min-width: 270px;
+  padding: 4px 12px;
+  color: @text;
+  caret-color: @blue;
+  background: @slate;
+  border: 2px solid @muted;
+  border-radius: 6px;
+  box-shadow: none;
+}
+
+#input-field:focus {
+  border-color: @blue;
+}
+
+#input-field selection {
+  background: @blue;
+  color: @slate;
+}
+
+#unlock-button {
+  margin-top: 12px;
+  padding: 8px 18px;
+  background: @blue;
+  color: @slate;
+  border: 1px solid @blue;
+  border-radius: 6px;
+  box-shadow: none;
+  text-shadow: none;
+  font-weight: 700;
+}
+
+#unlock-button:hover {
+  background: @blue_hover;
+  border-color: @blue_hover;
+}
+
+#unlock-button:focus {
+  outline: 2px solid @blue;
+  outline-offset: 2px;
+}
+
+#error-label {
+  color: @red;
+  font-weight: 700;
+}
+
+#warning-label,
+#caps-lock-label {
+  color: @amber;
+}
+
+#message-label {
+  color: @text;
+}
