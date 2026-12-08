@@ -27,6 +27,9 @@ packages:
       - bash
       - starship
       - ghostty
+      - adw-gtk-theme
+      - papirus-icon-theme
+      - gsettings-desktop-schemas
       - xdg-terminal-exec
       - niri
       - waybar

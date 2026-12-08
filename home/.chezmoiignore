@@ -4,6 +4,8 @@
 .profile
 .config/environment.d/60-terminal.conf
 .config/ghostty
+.config/gtk-3.0
+.config/gtk-4.0
 .config/niri
 .config/niri-lock
 .config/systemd

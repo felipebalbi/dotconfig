@@ -7,10 +7,12 @@
   },
   "theme": {
     "light": {
-      "name": "phosphor"
+      "name": "phosphor",
+      "icon_theme": "Papirus-Dark"
     },
     "dark": {
-      "name": "phosphor"
+      "name": "phosphor",
+      "icon_theme": "Papirus-Dark"
     }
   }
 }
