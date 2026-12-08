@@ -5,6 +5,14 @@
       "family": "Aporetic Sans"
     }
   },
+  "launcher_window": {
+    "opacity": 1.0,
+    "material": "none",
+    "rounding": 10,
+    "clock": {
+      "enabled": false
+    }
+  },
   "theme": {
     "light": {
       "name": "phosphor",

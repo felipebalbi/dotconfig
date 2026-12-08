@@ -1,27 +1,45 @@
 [meta]
 version = 1
 name = "Phosphor"
+description = "A graphite launcher with warm text and a cool selection."
 variant = "dark"
 inherits = "vicinae-dark"
 
 [colors.core]
-background = "{{ .desktopPalette.slate }}"
+background = "{{ .desktopPalette.charcoal }}"
 foreground = "{{ .desktopPalette.text }}"
-secondary_background = "{{ .desktopPalette.charcoal }}"
-border = "{{ .desktopPalette.charcoal }}"
+secondary_background = "{{ .desktopPalette.slate }}"
+border = "{{ .desktopPalette.slate }}"
 accent = "{{ .desktopPalette.blue }}"
 accent_foreground = "{{ .desktopPalette.slate }}"
 
 [colors.accents]
 blue = "{{ .desktopPalette.blue }}"
+red = "{{ .desktopPalette.red }}"
+green = "{{ .desktopPalette.green }}"
+yellow = "{{ .desktopPalette.amber }}"
+orange = "{{ .desktopPalette.amber }}"
+magenta = "{{ .desktopPalette.violet }}"
+purple = "{{ .desktopPalette.violet }}"
+cyan = "{{ .desktopPalette.teal }}"
+
+[colors.main_window]
+border = { name = "colors.text.muted", opacity = 0.35 }
+footer = { background = "colors.core.secondary_background" }
 
 [colors.text]
-muted = "{{ .desktopPalette.muted }}"
-placeholder = "{{ .desktopPalette.muted }}"
+muted = "{{ .desktopPalette.bright.muted }}"
+placeholder = "{{ .desktopPalette.bright.muted }}"
+danger = "colors.accents.red"
+success = "colors.accents.green"
 selection = { background = "colors.core.accent", foreground = "colors.core.accent_foreground" }
 
+[colors.text.links]
+default = "colors.core.accent"
+visited = "colors.accents.purple"
+
 [colors.list.item.selection]
-background = "colors.core.accent"
-foreground = "colors.core.accent_foreground"
-secondary_background = "colors.core.accent"
-secondary_foreground = "colors.core.accent_foreground"
+background = { name = "colors.core.accent", opacity = 0.16 }
+foreground = "colors.core.foreground"
+secondary_background = { name = "colors.core.accent", opacity = 0.16 }
+secondary_foreground = "colors.core.foreground"
