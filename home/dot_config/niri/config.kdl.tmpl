@@ -267,21 +267,28 @@ binds {
 
     // Suggested binds for running programs: terminal, app launcher, screen locker.
     Mod+Return hotkey-overlay-title="Open Ghostty" { spawn "ghostty"; }
-    Mod+D repeat=false hotkey-overlay-title="Open Vicinae" { spawn "vicinae" "toggle"; }
+    Mod+D repeat=false hotkey-overlay-title="Open Angler" {
+        spawn "dbus-send" "--session" "--print-reply" "--dest=sh.balbi.Shellfish.Angler" "/sh/balbi/Shellfish/Angler" "sh.balbi.Shellfish.Angler.Show";
+    }
+    Mod+S repeat=false hotkey-overlay-title="Open Angler" {
+        spawn "dbus-send" "--session" "--print-reply" "--dest=sh.balbi.Shellfish.Angler" "/sh/balbi/Shellfish/Angler" "sh.balbi.Shellfish.Angler.Show";
+    }
     Mod+L hotkey-overlay-title="Lock the Screen: niri-lock" { spawn "niri-lock"; }
     Mod+E hotkey-overlay-title="Run emacsclient" { spawn "emacsclient" "-c"; }
 
-    // Mod+Shift+N is reserved for the future notification center.
+    Mod+Shift+N repeat=false hotkey-overlay-title="Toggle notifications" {
+        spawn "dbus-send" "--session" "--print-reply" "--dest=sh.balbi.Shellfish" "/sh/balbi/Shellfish/Notifications" "sh.balbi.Shellfish.Notifications.ToggleDrawer";
+    }
 
     // Shellfish controls the default audio output, including while locked.
     XF86AudioRaiseVolume allow-when-locked=true {
-        spawn "shellfish" "--audio" "raise";
+        spawn "dbus-send" "--session" "--print-reply" "--dest=sh.balbi.Shellfish.Audio" "/sh/balbi/Shellfish/Audio" "sh.balbi.Shellfish.Audio.Raise";
     }
     XF86AudioLowerVolume allow-when-locked=true {
-        spawn "shellfish" "--audio" "lower";
+        spawn "dbus-send" "--session" "--print-reply" "--dest=sh.balbi.Shellfish.Audio" "/sh/balbi/Shellfish/Audio" "sh.balbi.Shellfish.Audio.Lower";
     }
     XF86AudioMute allow-when-locked=true repeat=false {
-        spawn "shellfish" "--audio" "toggle-mute";
+        spawn "dbus-send" "--session" "--print-reply" "--dest=sh.balbi.Shellfish.Audio" "/sh/balbi/Shellfish/Audio" "sh.balbi.Shellfish.Audio.ToggleMute";
     }
     XF86AudioMicMute     allow-when-locked=true { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SOURCE@" "toggle"; }
 
