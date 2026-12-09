@@ -151,8 +151,7 @@ environment {
     TERMINAL "ghostty"
 }
 
-// Start the user unit so an existing systemd dependency does not launch a second bar.
-spawn-at-startup "systemctl" "--user" "start" "waybar.service"
+spawn-at-startup "shellfish"
 spawn-at-startup "systemctl" "--user" "start" "niri-idle.service"
 
 // xwayland-satellite is auto-started on demand by niri (>= 25.08).
@@ -274,11 +273,16 @@ binds {
 
     // Mod+Shift+N is reserved for the future notification center.
 
-    // Example volume keys mappings for PipeWire & WirePlumber.
-    // The allow-when-locked=true property makes them work even when the session is locked.
-    XF86AudioRaiseVolume allow-when-locked=true { spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "0.1+"; }
-    XF86AudioLowerVolume allow-when-locked=true { spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "0.1-"; }
-    XF86AudioMute        allow-when-locked=true { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SINK@" "toggle"; }
+    // Shellfish controls the default audio output, including while locked.
+    XF86AudioRaiseVolume allow-when-locked=true {
+        spawn "shellfish" "--audio" "raise";
+    }
+    XF86AudioLowerVolume allow-when-locked=true {
+        spawn "shellfish" "--audio" "lower";
+    }
+    XF86AudioMute allow-when-locked=true repeat=false {
+        spawn "shellfish" "--audio" "toggle-mute";
+    }
     XF86AudioMicMute     allow-when-locked=true { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SOURCE@" "toggle"; }
 
     // Open/close the Overview: a zoomed-out view of workspaces and windows.

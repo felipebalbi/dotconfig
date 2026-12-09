@@ -1,0 +1,25 @@
+shellfish {
+    icon-theme "Papirus-Dark"
+}
+
+barnacle {
+    position "top"
+    height 36
+    background "{{ .desktopPalette.bar }}"
+    foreground "{{ .desktopPalette.text }}"
+
+    workspaces {
+        active-background "{{ .desktopPalette.blue }}"
+        active-foreground "{{ .desktopPalette.slate }}"
+        button-width 34
+    }
+}
+
+clamour {
+    popup {
+        surface "{{ .desktopPalette.notification }}"
+        text "{{ .desktopPalette.text }}"
+        dismiss-surface "{{ .desktopPalette.slate }}"
+        dismiss-hover-surface "{{ .desktopPalette.charcoal }}"
+    }
+}
